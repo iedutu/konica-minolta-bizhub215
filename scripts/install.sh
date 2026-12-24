@@ -39,6 +39,7 @@ done
 mkdir -p "$PREFIX"
 rm -rf "$APP"
 ditto "$SRC" "$APP"
+touch "$APP"	# so Finder and the Dock refresh the cached icon
 echo "Installed $APP"
 
 # Register the copied bundle (it must stay in place from now on).  launchd

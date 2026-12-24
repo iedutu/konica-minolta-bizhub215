@@ -183,7 +183,9 @@ system_cb(int num_options, cups_option_t *options, void *data)
     char		uri[256];
     pappl_printer_t	*printer;
 
-    if (km_usb_list(&info, 1) == 1)
+    if ((val = cupsGetOption("device-uri", (cups_len_t)num_options, options)) != NULL && *val)
+      papplCopyString(uri, val, sizeof(uri));	// e.g. socket://copier-ip:9100 (Ethernet)
+    else if (km_usb_list(&info, 1) == 1)
       snprintf(uri, sizeof(uri), KM_USB_SCHEME "://%s", info.serial);
     else
       snprintf(uri, sizeof(uri), KM_USB_SCHEME "://");

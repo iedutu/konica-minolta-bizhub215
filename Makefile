@@ -55,6 +55,7 @@ $(APP): $(OBJS) packaging/Info.plist packaging/local.bizhub215.app.plist packagi
 	cp LICENSE packaging/AppIcon.icns packaging/icons/printer-*.png $(APP)/Contents/Resources/
 	cp packaging/local.bizhub215.app.plist $(APP)/Contents/Library/LaunchAgents/
 	codesign --force --sign - --options runtime --timestamp=none $(APP)
+	touch $(APP)	# new bundle date, so Finder refreshes its cached icon
 	@echo "Built $(APP)"
 
 install: $(APP)
