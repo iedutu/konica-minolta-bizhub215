@@ -64,6 +64,7 @@ sh scripts/uninstall.sh --purge         # …and the saved settings and spool
 - **Print** from any app to "KONICA MINOLTA bizhub 215". Choose two-sided, paper source and paper type in the print dialog.
 - **Scan from the glass:** place the original face down in the top-left corner. The scan shows the glass as the copier sees it. Use Image Capture's *Rotation Angle* to rotate the result.
 - **Scan from the feeder:** the bizhub 215 feeder takes A4 sheets **long edge first**, face up, text readable as the sheet lies. The driver scans such portrait pages sideways and rotates them upright. This applies to sizes up to 297 mm long, on both sides of a two-sided scan. Longer originals such as A3 or Legal go through short edge first and are not rotated.
+- **Scan both sides:** in Image Capture choose Scan Mode **Document Feeder**, click **Show Details** and tick **Duplex**. If the checkbox is missing after an update, quit Image Capture (⌘Q) and reopen it, since it caches the scanner's capabilities.
 - **Status and settings:** click the menu-bar icon, or open <http://localhost:8215/>.
 
 ## How it works

@@ -410,7 +410,11 @@ send_capabilities(http_t *http)
     input_caps(&b, "AdfSimplexInputCaps", MAX_HEIGHT_300);
     if (escl.adf_duplex)
       input_caps(&b, "AdfDuplexInputCaps", MAX_HEIGHT_300);
-    sb_printf(&b, "<scan:FeederCapacity>70</scan:FeederCapacity><scan:AdfOptions><scan:AdfOption>DetectPaperLoaded</scan:AdfOption></scan:AdfOptions></scan:Adf>");
+    // Apple's eSCL client decides "supports duplex" from the Duplex AdfOption,
+    // not from AdfDuplexInputCaps alone: without it Image Capture never offers
+    // two-sided scanning and never sends <scan:Duplex>true</scan:Duplex>.
+    sb_printf(&b, "<scan:FeederCapacity>70</scan:FeederCapacity><scan:AdfOptions><scan:AdfOption>DetectPaperLoaded</scan:AdfOption>%s</scan:AdfOptions></scan:Adf>",
+              escl.adf_duplex ? "<scan:AdfOption>Duplex</scan:AdfOption>" : "");
   }
 
   sb_printf(&b, "</scan:ScannerCapabilities>\n");
